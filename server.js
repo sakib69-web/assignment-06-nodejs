@@ -5,6 +5,7 @@ const server = http.createServer((req, res) => {
 if (req.url === "/") {
     res.writeHead(200, { "Content-Type": "text/html" });
     res.end(`
+    <!DOCTYPE html>
       <html>
         <head>
             <title>Home</title>
@@ -52,6 +53,7 @@ if (req.url === "/") {
     `);
   } else if (req.url === "/about") {
     res.end(`
+    <!DOCTYPE html>
       <html>
         <head>
             <title>About</title>
@@ -100,6 +102,7 @@ if (req.url === "/") {
     `);
   } else if (req.url === "/contact") {
     res.end(`
+    <!DOCTYPE html>
       <html>
         <head>
             <title>Contact</title>
@@ -156,6 +159,42 @@ if (req.url === "/") {
                     </a>
 
                 </nav>
+
+            </div>
+
+        </body>
+        </html>
+    `);
+  } else {
+    res.writeHead(404, { "Content-Type": "text/html" });
+    res.end(`
+      <!DOCTYPE html>
+        <html>
+        <head>
+            <title>404</title>
+            <script src="https://cdn.tailwindcss.com"></script>
+        </head>
+
+        <body class="min-h-screen flex items-center justify-center bg-gray-900">
+
+            <div class="bg-white rounded-3xl shadow-2xl p-10 text-center max-w-lg">
+
+                <h1 class="text-7xl font-bold text-red-600">
+                    404
+                </h1>
+
+                <h2 class="text-3xl font-semibold mt-4">
+                    Page Not Found
+                </h2>
+
+                <p class="text-gray-600 mt-4">
+                    Sorry! The page you are looking for doesn't exist.
+                </p>
+
+                <a href="/"
+                    class="inline-block mt-8 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                    Go Back Home
+                </a>
 
             </div>
 
